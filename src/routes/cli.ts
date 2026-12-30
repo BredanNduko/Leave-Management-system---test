@@ -1,5 +1,5 @@
 import { LeaveController } from "../controllers/leaveController";
-import { LeaveType, LeaveStatus } from "../models/types";
+import { LeaveType } from "../models/types";
 import { dataStore } from "../models/dataStore";
 import * as readline from "readline";
 
@@ -11,7 +11,7 @@ export class CLI {
     await this.mainMenu();
   }
 
-  private async mainMenu() {
+  private async mainMenu(): Promise<void> {
     console.log("\n1. Create Leave Request");
     console.log("2. View Leave Requests");
     console.log("3. Approve/Reject Request");
@@ -52,7 +52,7 @@ export class CLI {
   private async createRequest() {
     const userId = await this.ask("User ID: ");
     console.log("Leave Types:", Object.values(LeaveType).join(", "));
-    const leaveType = await this.ask("Leave Type: ") as LeaveType;
+    const leaveType = (await this.ask("Leave Type: ")).toLowerCase() as LeaveType;
     const startDate = new Date(await this.ask("Start Date (YYYY-MM-DD): "));
     const endDate = new Date(await this.ask("End Date (YYYY-MM-DD): "));
     const reason = await this.ask("Reason: ");
@@ -76,7 +76,7 @@ export class CLI {
 
     const result = action === "a" 
       ? this.controller.approve(requestId, managerId, comments)
-      : this.controller.cancel(requestId, managerId);
+      : this.controller.reject(requestId, managerId, comments);
     console.log(result.success ? "Request processed!" : `Error: ${result.errors?.join(", ")}`);
   }
 

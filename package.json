@@ -1,13 +1,14 @@
 {
-  "name": "leave-management-system---test",
+  "name": "leave-management-system",
   "version": "1.0.0",
-  "description": "",
+  "description": "Ask for leave, approve it, and keep every balance right",
   "main": "index.js",
   "scripts": {
     "dev": "ts-node src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "esbuild src/leave.test.ts --bundle --platform=node --log-level=error --outfile=dist/leave.test.cjs && node --test dist/leave.test.cjs",
+    "build:demo": "esbuild web/app.ts --bundle --minify --outfile=dist-demo/app.js && cp web/index.html web/style.css web/*.woff2 dist-demo/"
   },
   "repository": {
     "type": "git",
@@ -22,15 +23,10 @@
   },
   "homepage": "https://github.com/BredanNduko/Leave-Management-system---test#readme",
   "devDependencies": {
-    "@types/ejs": "^3.1.5",
-    "@types/express": "^5.0.6",
     "@types/node": "^25.8.0",
-    "nodemon": "^3.1.14",
+    "esbuild": "^0.28.2",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3"
   },
-  "dependencies": {
-    "ejs": "^5.0.2",
-    "express": "^5.2.1"
-  }
+  "private": true
 }

@@ -25,6 +25,16 @@ class DataStore {
       }
     };
     this.users.set(admin.id, admin);
+
+    // Sample people, so there is someone to ask and someone to decide.
+    this.users.set("2", {
+      ...admin, id: "2", name: "Grace Naliaka", email: "grace@example.com", role: "manager", department: "Operations",
+      leaveBalance: { ...admin.leaveBalance }
+    });
+    this.users.set("3", {
+      ...admin, id: "3", name: "Kevin Mutua", email: "kevin@example.com", role: "employee", department: "Operations",
+      leaveBalance: { ...admin.leaveBalance, [LeaveType.ANNUAL]: 12, [LeaveType.PATERNITY]: 14 }
+    });
   }
 
   getUsers(): User[] {
@@ -37,6 +47,19 @@ class DataStore {
 
   addUser(user: User): void {
     this.users.set(user.id, user);
+  }
+
+  private lastRequestId = 0;
+
+  nextRequestId(): string {
+    this.lastRequestId += 1;
+    return String(this.lastRequestId);
+  }
+
+  /** Gives back the days of a request that was rejected or cancelled. */
+  returnLeave(request: LeaveRequest): void {
+    const user = this.users.get(request.userId);
+    if (user) user.leaveBalance[request.leaveType] += request.days;
   }
 
   updateLeaveBalance(userId: string, leaveType: LeaveType, days: number): boolean {

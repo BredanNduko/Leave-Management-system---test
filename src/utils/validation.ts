@@ -42,7 +42,7 @@ export class Validation {
   }
 
   static calculateDays(startDate: Date, endDate: Date): number {
-    const diffTime = Math.abs(endDate.getTime() - startDate.getTime());
-    return Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+    const diffTime = endDate.getTime() - startDate.getTime();
+    return Math.round(diffTime / (1000 * 60 * 60 * 24)) + 1;
   }
 }
